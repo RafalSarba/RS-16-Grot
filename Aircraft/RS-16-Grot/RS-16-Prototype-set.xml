@@ -5,7 +5,7 @@
     <description>RS-16 Grot - Prototypowa / Prototype</description>
     <long-description>PL: Samolot szkolno-treningowy wedlug niezrealizowanego polskiego projektu PZL TS-16 Grot. Klasyczna tablica przyrzadow. EN: Jet trainer based on the unbuilt Polish PZL TS-16 Grot project. Classic analogue instrument panel. Roll control by differential tailplane.</long-description>
     <author>Rafał Sarba</author>
-    <status>alpha</status><aircraft-version>1.0.0</aircraft-version><minimum-fg-version>2024.1.0</minimum-fg-version>
+    <status>alpha</status><aircraft-version>1.0.1</aircraft-version><minimum-fg-version>2024.1.0</minimum-fg-version>
     <flight-model>jsb</flight-model><aero>RS-16-Prototype</aero>
     <startup><splash-texture/></startup>
     <model><path>Aircraft/RS-16-Grot/Prototype/Models/TS-16RD.xml</path>
