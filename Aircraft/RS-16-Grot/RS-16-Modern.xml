@@ -1,0 +1,446 @@
+<?xml version="1.0"?>
+<!-- RS-16B Grot, wersja wspolczesna, model lotu JSBSim oparty na charakterystykach aerodynamicznych. Wymiary od czubka nosa: X do tylu, Y w prawo, Z w gore.
+     Charakterystyki to szacunek z geometrii dopasowany do danych projektowych, nie wyniki badan w tunelu. Edycja: edytor_jsbsim.html -->
+<fdm_config name="RS-16B Grot" version="2.0" release="ALPHA">
+<fileheader><author>Rafał Sarba</author><description>PZL TS-16 Grot RD-9, dwumiejscowy, wersja wspolczesna z prowadnicami</description><version>0.1</version></fileheader>
+<metrics>
+  <wingarea unit="M2"> 19.2 </wingarea>
+  <wingspan unit="M"> 7.0 </wingspan>
+  <chord unit="M"> 2.956 </chord>
+  <location name="AERORP" unit="M"><x> 7.76 </x><y> 0 </y><z> 0.52 </z></location>
+  <location name="EYEPOINT" unit="M"><x> 4.45 </x><y> 0 </y><z> 0.79 </z></location>
+  <location name="VRP" unit="M"><x> 0 </x><y> 0 </y><z> 0 </z></location>
+</metrics>
+<mass_balance>
+  <ixx unit="KG*M2"> 2600 </ixx>
+  <iyy unit="KG*M2"> 25000 </iyy>
+  <izz unit="KG*M2"> 27000 </izz>
+  <ixz unit="KG*M2"> 500 </ixz>
+  <emptywt unit="KG"> 3190 </emptywt>
+  <location name="CG" unit="M"><x> 8.05 </x><y> 0 </y><z> 0.5 </z></location>
+  <pointmass name="Pilot, kabina przednia"><weight unit="KG"> 90 </weight><location unit="M"><x> 4.2 </x><y> 0 </y><z> 0.19 </z></location></pointmass>
+  <pointmass name="Pilot, kabina tylna"><weight unit="KG"> 90 </weight><location unit="M"><x> 5.3 </x><y> 0 </y><z> 0.43 </z></location></pointmass>
+  <pointmass name="Wyposazenie drugiej kabiny"><weight unit="KG"> 200 </weight><location unit="M"><x> 5.4 </x><y> 0 </y><z> 0.37 </z></location></pointmass>
+  <pointmass name="Prowadnica koncowki lewa z przeciwwaga"><weight unit="KG"> 25 </weight><location unit="M"><x> 8.35 </x><y> -3.545 </y><z> 0.69 </z></location></pointmass>
+  <pointmass name="Prowadnica koncowki prawa z przeciwwaga"><weight unit="KG"> 25 </weight><location unit="M"><x> 8.35 </x><y> 3.545 </y><z> 0.69 </z></location></pointmass>
+  <pointmass name="Prowadnice pod skrzydlem lewym"><weight unit="KG"> 44 </weight><location unit="M"><x> 8.3 </x><y> -2.17 </y><z> 0.52 </z></location></pointmass>
+  <pointmass name="Prowadnice pod skrzydlem prawym"><weight unit="KG"> 44 </weight><location unit="M"><x> 8.3 </x><y> 2.17 </y><z> 0.52 </z></location></pointmass>
+  <pointmass name="Podest tylnego fotela"><weight unit="KG"> 5 </weight><location unit="M"><x> 5.5 </x><y> 0 </y><z> 0.02 </z></location></pointmass>
+  <pointmass name="Celownik"><weight unit="KG"> 12 </weight><location unit="M"><x> 3.9 </x><y> 0 </y><z> 0.7 </z></location></pointmass>
+  <pointmass name="Rurka Pitota"><weight unit="KG"> 2 </weight><location unit="M"><x> -0.4 </x><y> 0 </y><z> 0 </z></location></pointmass>
+</mass_balance>
+<ground_reactions>
+  <contact type="BOGEY" name="NOSE">
+   <location unit="M"><x> 2.79 </x><y> 0 </y><z> -1.318 </z></location>
+   <static_friction> 0.8 </static_friction><dynamic_friction> 0.6 </dynamic_friction><rolling_friction> 0.02 </rolling_friction>
+   <spring_coeff unit="N/M"> 80000 </spring_coeff><damping_coeff unit="N/M/SEC"> 5000 </damping_coeff>
+   <max_steer unit="DEG"> 34.4 </max_steer><brake_group> NONE </brake_group><retractable> 1 </retractable>
+  </contact>
+  <contact type="BOGEY" name="LEFT_MAIN">
+   <location unit="M"><x> 8.19 </x><y> -1.09 </y><z> -1.348 </z></location>
+   <static_friction> 0.8 </static_friction><dynamic_friction> 0.6 </dynamic_friction><rolling_friction> 0.02 </rolling_friction>
+   <spring_coeff unit="N/M"> 300000 </spring_coeff><damping_coeff unit="N/M/SEC"> 19000 </damping_coeff>
+   <max_steer unit="DEG"> 0 </max_steer><brake_group> LEFT </brake_group><retractable> 1 </retractable>
+  </contact>
+  <contact type="BOGEY" name="RIGHT_MAIN">
+   <location unit="M"><x> 8.19 </x><y> 1.09 </y><z> -1.348 </z></location>
+   <static_friction> 0.8 </static_friction><dynamic_friction> 0.6 </dynamic_friction><rolling_friction> 0.02 </rolling_friction>
+   <spring_coeff unit="N/M"> 300000 </spring_coeff><damping_coeff unit="N/M/SEC"> 19000 </damping_coeff>
+   <max_steer unit="DEG"> 0 </max_steer><brake_group> RIGHT </brake_group><retractable> 1 </retractable>
+  </contact>
+  <contact type="STRUCTURE" name="Nos">
+   <location unit="M"><x> 0.3 </x><y> 0 </y><z> -0.1 </z></location>
+   <static_friction> 0.5 </static_friction><dynamic_friction> 0.4 </dynamic_friction>
+   <spring_coeff unit="N/M"> 400000 </spring_coeff><damping_coeff unit="N/M/SEC"> 40000 </damping_coeff>
+  </contact>
+  <contact type="STRUCTURE" name="Spod">
+   <location unit="M"><x> 7 </x><y> 0 </y><z> -0.55 </z></location>
+   <static_friction> 0.5 </static_friction><dynamic_friction> 0.4 </dynamic_friction>
+   <spring_coeff unit="N/M"> 400000 </spring_coeff><damping_coeff unit="N/M/SEC"> 40000 </damping_coeff>
+  </contact>
+  <contact type="STRUCTURE" name="Ogon">
+   <location unit="M"><x> 14 </x><y> 0 </y><z> 0 </z></location>
+   <static_friction> 0.5 </static_friction><dynamic_friction> 0.4 </dynamic_friction>
+   <spring_coeff unit="N/M"> 400000 </spring_coeff><damping_coeff unit="N/M/SEC"> 40000 </damping_coeff>
+  </contact>
+  <contact type="STRUCTURE" name="Skrzydlo lewe">
+   <location unit="M"><x> 9.35 </x><y> -3.58 </y><z> 0.64 </z></location>
+   <static_friction> 0.5 </static_friction><dynamic_friction> 0.4 </dynamic_friction>
+   <spring_coeff unit="N/M"> 400000 </spring_coeff><damping_coeff unit="N/M/SEC"> 40000 </damping_coeff>
+  </contact>
+  <contact type="STRUCTURE" name="Skrzydlo prawe">
+   <location unit="M"><x> 9.35 </x><y> 3.58 </y><z> 0.64 </z></location>
+   <static_friction> 0.5 </static_friction><dynamic_friction> 0.4 </dynamic_friction>
+   <spring_coeff unit="N/M"> 400000 </spring_coeff><damping_coeff unit="N/M/SEC"> 40000 </damping_coeff>
+  </contact>
+  <contact type="STRUCTURE" name="Pylon lewy">
+   <location unit="M"><x> 8.4 </x><y> -2.6 </y><z> 0.41 </z></location>
+   <static_friction> 0.5 </static_friction><dynamic_friction> 0.4 </dynamic_friction>
+   <spring_coeff unit="N/M"> 400000 </spring_coeff><damping_coeff unit="N/M/SEC"> 40000 </damping_coeff>
+  </contact>
+  <contact type="STRUCTURE" name="Pylon prawy">
+   <location unit="M"><x> 8.4 </x><y> 2.6 </y><z> 0.41 </z></location>
+   <static_friction> 0.5 </static_friction><dynamic_friction> 0.4 </dynamic_friction>
+   <spring_coeff unit="N/M"> 400000 </spring_coeff><damping_coeff unit="N/M/SEC"> 40000 </damping_coeff>
+  </contact>
+  <contact type="STRUCTURE" name="Statecznik">
+   <location unit="M"><x> 14.2 </x><y> 0 </y><z> 2.9 </z></location>
+   <static_friction> 0.5 </static_friction><dynamic_friction> 0.4 </dynamic_friction>
+   <spring_coeff unit="N/M"> 400000 </spring_coeff><damping_coeff unit="N/M/SEC"> 40000 </damping_coeff>
+  </contact>
+</ground_reactions>
+<propulsion>
+  <engine file="RD-9-Modern">
+   <feed>0</feed>
+   <thruster file="direct">
+    <location unit="M"><x> 14.24 </x><y> 0 </y><z> 0.486 </z></location>
+    <orient unit="DEG"><roll> 0 </roll><pitch> 0 </pitch><yaw> 0 </yaw></orient>
+   </thruster>
+  </engine>
+  <tank type="FUEL">
+   <location unit="M"><x> 7.6 </x><y> 0 </y><z> 0.5 </z></location>
+   <capacity unit="KG"> 1540 </capacity><contents unit="KG"> 1220 </contents><type>JET-A</type>
+  </tank>
+</propulsion>
+<flight_control name="RS-16 Grot">
+  <!-- Stale sterowania. Mozna je tez zmieniac w locie: /fdm/jsbsim/sterowanie/... -->
+  <property value="25">sterowanie/plyta-max-deg</property> <!-- najwieksze wychylenie plyty usterzenia -->
+  <property value="42">sterowanie/plyta-predkosc-deg_s</property> <!-- szybkosc przestawiania plyt -->
+  <property value="25">sterowanie/ster-max-deg</property> <!-- najwieksze wychylenie steru kierunku -->
+  <property value="60">sterowanie/ster-predkosc-deg_s</property> <!-- szybkosc steru kierunku -->
+  <property value="20">sterowanie/lotki-max-deg</property> <!-- wychylenie lotek w trybie wspomagania -->
+  <property value="25">sterowanie/trymer-deg</property> <!-- zakres trymera -->
+  <property value="0.08">sterowanie/tlumik-pochylania</property> <!-- tlumik pochylania: stopnie plyty na st/s przy 220 kt -->
+  <property value="5">sterowanie/tlumik-pochylania-max-deg</property> <!-- najwieksze wychylenie od tlumika -->
+  <property value="0.1">sterowanie/tlumik-odchylania</property> <!-- tlumik odchylania: stopnie steru na st/s -->
+  <!-- Sygnaly z symulatora (Systems/controls.xml) -->
+  <property value="0">wejscie/lotki-wspomaganie</property>
+  <property value="1">wejscie/golenie-norm</property>
+  <property value="0">wejscie/gaz-norm</property>
+  <property value="0">wejscie/dopalacz-norm</property>
+  <property value="0">wejscie/paliwo-zamrozone</property>
+  <!-- Zuzycie na postoju: Wikipedia i all-aero. Mnozniki od wysokosci w kanale Silnik wedlug polot.net: 1.18 i 1.77 na 11 000 m przy 1000 km/h -->
+  <property value="0.99">silnik/zuzycie-suche</property> <!-- bez dopalacza, kg/(kG h) -->
+  <property value="1.6">silnik/zuzycie-dopalacz</property> <!-- z dopalaczem, kg/(kG h) -->
+  <property value="500">silnik/zuzycie-jalowe-lbh</property> <!-- na biegu jalowym, funty na godzine -->
+ <channel name="Klapy, hamulce, podwozie">
+  <kinematic name="fcs/klapy-norm"><input>fcs/flap-cmd-norm</input><traverse><setting><position>0</position><time>0</time></setting><setting><position>1</position><time>6</time></setting></traverse><output>fcs/flap-pos-norm</output></kinematic>
+  <fcs_function name="fcs/lotki-klapy-cmd"><function><product><property>fcs/flap-cmd-norm</property><difference><value>1</value><property>wejscie/lotki-wspomaganie</property></difference></product></function></fcs_function>
+  <kinematic name="fcs/lotki-klapy-norm"><input>fcs/lotki-klapy-cmd</input><traverse><setting><position>0</position><time>0</time></setting><setting><position>1</position><time>6</time></setting></traverse></kinematic>
+  <kinematic name="fcs/hamulce-norm"><input>fcs/speedbrake-cmd-norm</input><traverse><setting><position>0</position><time>0</time></setting><setting><position>1</position><time>1.5</time></setting></traverse><output>fcs/speedbrake-pos-norm</output></kinematic>
+  <fcs_function name="podwozie/polozenie-norm"><function><sum><property>wejscie/golenie-norm</property><value>0</value></sum></function><output>gear/gear-pos-norm</output></fcs_function>
+ </channel>
+ <channel name="Przechylenie">
+  <fcs_function name="fcs/lotki-deg"><function><product><property>fcs/aileron-cmd-norm</property><property>sterowanie/lotki-max-deg</property><property>wejscie/lotki-wspomaganie</property></product></function></fcs_function>
+  <fcs_function name="fcs/lotki-rad"><function><product><property>fcs/lotki-deg</property><value>0.01745329</value></product></function></fcs_function>
+  <fcs_function name="fcs/lotka-lewa-norm"><function><sum><property>fcs/lotki-klapy-norm</property><quotient><property>fcs/lotki-deg</property><value>40</value></quotient></sum></function><output>fcs/left-aileron-pos-norm</output></fcs_function>
+  <fcs_function name="fcs/lotka-prawa-norm"><function><difference><property>fcs/lotki-klapy-norm</property><quotient><property>fcs/lotki-deg</property><value>40</value></quotient></difference></function><output>fcs/right-aileron-pos-norm</output></fcs_function>
+  <fcs_function name="fcs/plyty-przechylenie-deg"><function><product><property>fcs/aileron-cmd-norm</property><table>
+      <independentVar lookup="row">velocities/vc-kts</independentVar>
+      <tableData>
+            200        10
+            300      8.75
+            450      6.25
+            650       4.5
+      </tableData>
+     </table></product></function></fcs_function>
+ </channel>
+ <channel name="Pochylenie">
+  <fcs_function name="fcs/tlumik-pochylania-deg"><function><max><product><value>-1</value><property>sterowanie/tlumik-pochylania-max-deg</property></product><min><property>sterowanie/tlumik-pochylania-max-deg</property><product><property>sterowanie/tlumik-pochylania</property><value>57.29578</value><property>velocities/q-rad_sec</property><quotient><value>220</value><max><value>120</value><property>velocities/vc-kts</property></max></quotient></product></min></max></function></fcs_function>
+  <fcs_function name="fcs/plyty-zakres-deg"><function><difference><property>sterowanie/plyta-max-deg</property><abs><property>fcs/plyty-przechylenie-deg</property></abs></difference></function></fcs_function>
+  <fcs_function name="fcs/plyty-pochylenie-deg"><function><max><product><value>-1</value><property>fcs/plyty-zakres-deg</property></product><min><property>fcs/plyty-zakres-deg</property><sum><product><property>fcs/elevator-cmd-norm</property><table>
+      <independentVar lookup="row">velocities/vc-kts</independentVar>
+      <tableData>
+            200        25
+            300        15
+            450       7.5
+            650      4.25
+      </tableData>
+     </table></product><product><property>fcs/pitch-trim-cmd-norm</property><property>sterowanie/trymer-deg</property></product><property>fcs/tlumik-pochylania-deg</property></sum></min></max></function></fcs_function>
+  <fcs_function name="fcs/plyta-lewa-cmd-deg"><function><sum><property>fcs/plyty-pochylenie-deg</property><property>fcs/plyty-przechylenie-deg</property></sum></function></fcs_function>
+  <actuator name="fcs/plyta-lewa-deg"><input>fcs/plyta-lewa-cmd-deg</input><rate_limit>sterowanie/plyta-predkosc-deg_s</rate_limit></actuator>
+  <fcs_function name="fcs/plyta-lewa-norm"><function><quotient><property>fcs/plyta-lewa-deg</property><property>sterowanie/plyta-max-deg</property></quotient></function></fcs_function>
+  <fcs_function name="fcs/plyta-prawa-cmd-deg"><function><difference><property>fcs/plyty-pochylenie-deg</property><property>fcs/plyty-przechylenie-deg</property></difference></function></fcs_function>
+  <actuator name="fcs/plyta-prawa-deg"><input>fcs/plyta-prawa-cmd-deg</input><rate_limit>sterowanie/plyta-predkosc-deg_s</rate_limit></actuator>
+  <fcs_function name="fcs/plyta-prawa-norm"><function><quotient><property>fcs/plyta-prawa-deg</property><property>sterowanie/plyta-max-deg</property></quotient></function></fcs_function>
+  <fcs_function name="fcs/plyty-srednio-rad"><function><product><value>.008726646</value><sum><property>fcs/plyta-lewa-deg</property><property>fcs/plyta-prawa-deg</property></sum></product></function><output>fcs/elevator-pos-rad</output></fcs_function>
+  <fcs_function name="fcs/plyty-roznica-rad"><function><product><value>.008726646</value><difference><property>fcs/plyta-lewa-deg</property><property>fcs/plyta-prawa-deg</property></difference></product></function></fcs_function>
+ </channel>
+ <channel name="Kierunek">
+  <fcs_function name="fcs/ster-cmd-deg"><function><max><product><value>-1</value><property>sterowanie/ster-max-deg</property></product><min><property>sterowanie/ster-max-deg</property><sum><product><property>sterowanie/ster-max-deg</property><sum><property>fcs/rudder-cmd-norm</property><property>fcs/yaw-trim-cmd-norm</property></sum></product><product><property>sterowanie/tlumik-odchylania</property><value>57.29578</value><property>velocities/r-rad_sec</property></product></sum></min></max></function></fcs_function>
+  <actuator name="fcs/ster-deg"><input>fcs/ster-cmd-deg</input><rate_limit>sterowanie/ster-predkosc-deg_s</rate_limit></actuator>
+  <fcs_function name="fcs/ster-rad"><function><product><property>fcs/ster-deg</property><value>0.01745329</value></product></function><output>fcs/rudder-pos-rad</output></fcs_function>
+  <fcs_function name="fcs/ster-norm"><function><quotient><property>fcs/ster-deg</property><property>sterowanie/ster-max-deg</property></quotient></function><output>fcs/rudder-pos-norm</output></fcs_function>
+  <fcs_function name="fcs/skret-kolka-deg"><function><product><property>fcs/rudder-cmd-norm</property><value>-1</value><table>
+      <independentVar lookup="row">velocities/vg-fps</independentVar>
+      <tableData>
+           16.9      34.4
+           33.8      15.1
+           50.6      5.85
+             76      2.75
+          101.3      1.51
+          151.9      0.69
+          219.4      0.31
+      </tableData>
+     </table></product></function><output>fcs/steer-pos-deg[0]</output></fcs_function>
+ </channel>
+ <channel name="Silnik">
+  <!-- 0-1 to ciag bez dopalacza (pelny przy 90% gazu), 1-2 to dopalacz -->
+  <fcs_function name="fcs/gaz-silnika"><function><sum><min><value>1</value><quotient><property>wejscie/gaz-norm</property><value>0.9</value></quotient></min><property>wejscie/dopalacz-norm</property></sum></function><output>fcs/throttle-pos-norm[0]</output></fcs_function>
+  <fcs_function name="silnik/mnoznik-suchy"><function><product><value>1</value><table>
+      <independentVar lookup="row">atmosphere/density-altitude</independentVar>
+      <tableData>
+              0         1
+          36089     1.189
+      </tableData>
+     </table></product></function></fcs_function>
+  <fcs_function name="silnik/mnoznik-dopalacz"><function><product><value>1</value><table>
+      <independentVar lookup="row">atmosphere/density-altitude</independentVar>
+      <tableData>
+              0         1
+          36089     1.103
+      </tableData>
+     </table></product></function></fcs_function>
+  <!-- kg paliwa na godzine na kG ciagu. Bez dopalacza rosnie przy zmniejszonym gazie tak jak w JSBSim (obroty N2 45-100%) -->
+  <fcs_function name="silnik/zuzycie-jednostkowe"><function><ifthen><gt><property>fcs/gaz-silnika</property><value>1</value></gt><product><property>silnik/zuzycie-dopalacz</property><property>silnik/mnoznik-dopalacz</property></product><product><property>silnik/zuzycie-suche</property><property>silnik/mnoznik-suchy</property><sum><value>1</value><quotient><pow><quotient><difference><value>100</value><property>propulsion/engine[0]/n2</property></difference><value>55</value></quotient><value>2</value></pow><value>0.84</value></quotient></sum></product></ifthen></function></fcs_function>
+  <fcs_function name="silnik/zuzycie-pps"><function><ifthen><and><gt><property>propulsion/engine[0]/set-running</property><value>0.5</value></gt><gt><property>propulsion/tank[0]/contents-lbs</property><value>0.5</value></gt></and><quotient><max><property>silnik/zuzycie-jalowe-lbh</property><product><property>propulsion/engine[0]/thrust-lbs</property><property>silnik/zuzycie-jednostkowe</property></product></max><value>3600</value></quotient><product><property>propulsion/engine[0]/fuel-flow-rate-pps</property><gt><property>propulsion/tank[0]/contents-lbs</property><value>0.5</value></gt></product></ifthen></function></fcs_function>
+  <fcs_function name="silnik/poprawka-zbiornika-pps"><function><product><gt><property>propulsion/tank[0]/contents-lbs</property><value>0.5</value></gt><difference><property>propulsion/engine[0]/fuel-flow-rate-pps</property><property>silnik/zuzycie-pps</property></difference><difference><value>1</value><property>wejscie/paliwo-zamrozone</property></difference></product></function><output>propulsion/tank[0]/external-flow-rate-pps</output></fcs_function>
+ </channel>
+</flight_control>
+<aerodynamics>
+  <!-- Pochodne sa na radian. Predkosci katowe bezwymiarowe: q*c/2V, p*b/2V, r*b/2V. Momenty wzgledem punktu AERORP -->
+  <property value="0.2">aero/coef/CL-klapy</property> <!-- przyrost CL, klapy 40 st. -->
+  <property value="0.2">aero/coef/CL-lotki-klapy</property> <!-- przyrost CL, lotki opuszczone 40 st. -->
+  <property value="0.742">aero/coef/CL-plyty</property> <!-- CL od plyt usterzenia -->
+  <property value="3.81">aero/coef/CL-q</property> <!-- CL od predkosci pochylania -->
+  <property value="1.14">aero/coef/CL-alfadot</property> <!-- CL od zmiany kata natarcia -->
+  <property value="0.0333">aero/coef/CD-klapy</property> <!-- przyrost CD, klapy 40 st. -->
+  <property value="0.0333">aero/coef/CD-lotki-klapy</property> <!-- przyrost CD, lotki opuszczone -->
+  <property value="0.0238">aero/coef/CD-podwozie</property> <!-- przyrost CD, podwozie -->
+  <property value="0.0333">aero/coef/CD-hamulce</property> <!-- przyrost CD, hamulce aerodynamiczne -->
+  <property value="0.238">aero/coef/CD-plyty</property> <!-- przyrost CD od wychylenia plyt, na rad do kwadratu -->
+  <property value="0.6">aero/coef/CD-beta</property> <!-- przyrost CD od slizgu, na rad do kwadratu -->
+  <property value="-0.571">aero/coef/CY-beta</property> <!-- sila boczna od slizgu -->
+  <property value="0.124">aero/coef/CY-ster</property> <!-- sila boczna od steru kierunku -->
+  <property value="0">aero/coef/CY-p</property> <!-- sila boczna od przechylania -->
+  <property value="0.343">aero/coef/CY-r</property> <!-- sila boczna od odchylania -->
+  <property value="-0.276">aero/coef/Cl-p</property> <!-- tlumienie przechylania -->
+  <property value="0.086">aero/coef/Cl-r</property> <!-- przechylanie od odchylania -->
+  <property value="0.0999">aero/coef/Cl-plyty</property> <!-- przechylanie, roznicowe plyty -->
+  <property value="0.0761">aero/coef/Cl-lotki</property> <!-- przechylanie, lotki -->
+  <property value="0.0114">aero/coef/Cl-ster</property> <!-- przechylanie, ster kierunku -->
+  <property value="0.004">aero/coef/Cm-0</property> <!-- moment pochylajacy przy zerowym kacie natarcia -->
+  <property value="-5.0">aero/coef/Cm-q</property> <!-- tlumienie pochylania -->
+  <property value="-2.0">aero/coef/Cm-alfadot</property> <!-- moment od zmiany kata natarcia -->
+  <property value="-0.03">aero/coef/Cm-klapy</property> <!-- moment, klapy 40 st. -->
+  <property value="-0.03">aero/coef/Cm-lotki-klapy</property> <!-- moment, lotki opuszczone -->
+  <property value="-0.008">aero/coef/Cm-podwozie</property> <!-- moment, podwozie -->
+  <property value="0.004">aero/coef/Cm-hamulce</property> <!-- moment, hamulce aerodynamiczne -->
+  <property value="-0.271">aero/coef/Cn-r</property> <!-- tlumienie odchylania -->
+  <property value="-0.038">aero/coef/Cn-p</property> <!-- odchylanie od przechylania -->
+  <property value="-0.0809">aero/coef/Cn-ster</property> <!-- odchylanie, ster kierunku -->
+  <property value="0.019">aero/coef/Cn-plyty</property> <!-- odchylanie, roznicowe plyty -->
+  <property value="-0.0038">aero/coef/Cn-lotki</property> <!-- odchylanie, lotki -->
+  <function name="aero/wsp/przyziemny-CL">
+   <description>Wplyw ziemi na sile nosna, mnoznik</description>
+   <table>
+      <independentVar lookup="row">aero/h_b-mac-ft</independentVar>
+      <tableData>
+              0      1.22
+            0.1      1.15
+            0.2       1.1
+            0.4      1.05
+            0.7     1.015
+            1.1         1
+      </tableData>
+     </table>
+  </function>
+  <function name="aero/wsp/przyziemny-CDi">
+   <description>Wplyw ziemi na opor indukowany, mnoznik</description>
+   <table>
+      <independentVar lookup="row">aero/h_b-mac-ft</independentVar>
+      <tableData>
+              0      0.45
+            0.1      0.58
+            0.2       0.7
+            0.4      0.85
+            0.7      0.95
+            1.1         1
+      </tableData>
+     </table>
+  </function>
+  <function name="aero/wsp/CL-alfa">
+   <description>Sila nosna od kata natarcia i Macha</description>
+   <table>
+      <independentVar lookup="row">aero/alpha-deg</independentVar>
+      <independentVar lookup="column">velocities/mach</independentVar>
+      <tableData>
+                       0      0.6      0.8      0.9        1      1.1      1.3      1.6
+            -20  -0.9199  -0.9015  -0.8545  -0.8074  -0.8359  -0.8831  -0.9014  -0.8526
+            -15  -0.8121  -0.8136  -0.7890  -0.7580  -0.7843  -0.8188  -0.8117  -0.7206
+            -10  -0.5607  -0.5889  -0.6230  -0.6380  -0.6589  -0.6619  -0.5840  -0.4770
+             -5  -0.2803  -0.2945  -0.3115  -0.3358  -0.3456  -0.3310  -0.2920  -0.2385
+              0   0.0000   0.0000   0.0000   0.0000   0.0000   0.0000   0.0000   0.0000
+              5   0.2803   0.2945   0.3115   0.3358   0.3456   0.3310   0.2920   0.2385
+             10   0.5607   0.5889   0.6230   0.6380   0.6589   0.6619   0.5840   0.4770
+             14   0.7720   0.7810   0.7646   0.7397   0.7651   0.7949   0.7784   0.6716
+             17   0.8737   0.8638   0.8264   0.7862   0.8138   0.8556   0.8630   0.7960
+             19   0.9107   0.8939   0.8489   0.8032   0.8315   0.8776   0.8937   0.8413
+             21   0.9230   0.9040   0.8564   0.8088   0.8374   0.8850   0.9040   0.8564
+             25   0.8307   0.8136   0.7708   0.7279   0.7536   0.7965   0.8136   0.7708
+             35   0.8123   0.7955   0.7536   0.7118   0.7369   0.7788   0.7955   0.7536
+             45   0.7569   0.7413   0.7023   0.6632   0.6866   0.7257   0.7413   0.7023
+             60   0.5169   0.5062   0.4796   0.4529   0.4689   0.4956   0.5062   0.4796
+             90   0.0000   0.0000   0.0000   0.0000   0.0000   0.0000   0.0000   0.0000
+      </tableData>
+     </table>
+  </function>
+  <function name="aero/wsp/CL">
+   <description>Sila nosna, suma</description>
+   <product><property>aero/wsp/przyziemny-CL</property><sum><property>aero/wsp/CL-alfa</property><product><property>aero/coef/CL-klapy</property><property>fcs/klapy-norm</property></product><product><property>aero/coef/CL-lotki-klapy</property><property>fcs/lotki-klapy-norm</property></product><product><property>aero/coef/CL-plyty</property><property>fcs/plyty-srednio-rad</property></product><product><property>aero/coef/CL-q</property><property>velocities/q-aero-rad_sec</property><property>aero/ci2vel</property></product><product><property>aero/coef/CL-alfadot</property><property>aero/alphadot-rad_sec</property><property>aero/ci2vel</property></product></sum></product>
+  </function>
+  <function name="aero/wsp/CD0">
+   <description>Opor przy zerowej sile nosnej od Macha</description>
+   <table>
+      <independentVar lookup="row">velocities/mach</independentVar>
+      <tableData>
+              0   0.02017
+            0.8   0.02017
+            0.9   0.02056
+           0.94   0.02192
+           0.97   0.02506
+              1   0.03019
+           1.05   0.03460
+            1.1   0.03555
+            1.2   0.03528
+           1.34   0.03568
+            1.6   0.03381
+      </tableData>
+     </table>
+  </function>
+  <function name="aero/wsp/K">
+   <description>Opor indukowany: CDi = K * CL do kwadratu</description>
+   <table>
+      <independentVar lookup="row">velocities/mach</independentVar>
+      <tableData>
+              0    0.1493
+            0.8    0.1513
+            0.9    0.1715
+              1    0.2119
+            1.2    0.2623
+            1.4    0.3329
+            1.6    0.4035
+      </tableData>
+     </table>
+  </function>
+  <function name="aero/wsp/CD-oderwanie">
+   <description>Dodatkowy opor przy duzych katach natarcia</description>
+   <table>
+      <independentVar lookup="row">aero/alpha-deg</independentVar>
+      <tableData>
+            -90       1.5
+            -45       0.8
+            -25      0.25
+            -15      0.03
+            -10         0
+              0         0
+             11         0
+             14      0.01
+             17      0.04
+             20      0.11
+             25      0.25
+             35      0.52
+             45       0.8
+             60       1.2
+             90       1.5
+      </tableData>
+     </table>
+  </function>
+  <function name="aero/wsp/CD">
+   <description>Opor, suma</description>
+   <sum><property>aero/wsp/CD0</property><property>aero/wsp/CD-oderwanie</property><product><property>aero/wsp/przyziemny-CDi</property><property>aero/wsp/K</property><property>aero/wsp/CL</property><property>aero/wsp/CL</property></product><product><property>aero/coef/CD-klapy</property><property>fcs/klapy-norm</property></product><product><property>aero/coef/CD-lotki-klapy</property><property>fcs/lotki-klapy-norm</property></product><product><property>aero/coef/CD-podwozie</property><property>gear/gear-pos-norm</property></product><product><property>aero/coef/CD-hamulce</property><property>fcs/hamulce-norm</property></product><product><property>aero/coef/CD-plyty</property><property>fcs/plyty-srednio-rad</property><property>fcs/plyty-srednio-rad</property></product><product><property>aero/coef/CD-beta</property><property>aero/beta-rad</property><property>aero/beta-rad</property></product></sum>
+  </function>
+  <function name="aero/wsp/Cl-beta">
+   <description>Przechylanie od slizgu, zalezne od kata natarcia</description>
+   <table>
+      <independentVar lookup="row">aero/alpha-deg</independentVar>
+      <tableData>
+            -10         0
+              0  -0.04758
+              5  -0.07137
+             10  -0.09516
+             15   -0.1142
+             20  -0.08564
+             30  -0.04758
+      </tableData>
+     </table>
+  </function>
+  <function name="aero/wsp/Cm-alfa">
+   <description>Moment pochylajacy od kata natarcia i Macha</description>
+   <table>
+      <independentVar lookup="row">aero/alpha-deg</independentVar>
+      <independentVar lookup="column">velocities/mach</independentVar>
+      <tableData>
+                       0      0.6      0.8      0.9        1      1.1      1.3      1.6
+            -90   0.4975   0.5110   0.5461   0.6314   0.7137   0.7137   0.7137   0.6576
+            -45   0.3262   0.3398   0.3748   0.4601   0.6169   0.6925   0.6178   0.4864
+            -30   0.2691   0.2827   0.3177   0.4030   0.5598   0.6354   0.5607   0.4293
+            -20   0.1794   0.1884   0.2118   0.2687   0.3732   0.4236   0.3738   0.2862
+            -10   0.0897   0.0942   0.1059   0.1343   0.1866   0.2118   0.1869   0.1431
+              0   0.0000   0.0000   0.0000   0.0000   0.0000   0.0000   0.0000   0.0000
+              5  -0.0449  -0.0471  -0.0530  -0.0672  -0.0933  -0.1059  -0.0934  -0.0715
+             10  -0.0897  -0.0942  -0.1059  -0.1343  -0.1866  -0.2118  -0.1869  -0.1431
+             15  -0.1346  -0.1413  -0.1589  -0.2015  -0.2799  -0.3177  -0.2803  -0.2146
+             20  -0.1794  -0.1884  -0.2118  -0.2687  -0.3732  -0.4236  -0.3738  -0.2862
+             30  -0.2691  -0.2827  -0.3177  -0.4030  -0.5598  -0.6354  -0.5607  -0.4293
+             45  -0.3262  -0.3398  -0.3748  -0.4601  -0.6169  -0.6925  -0.6178  -0.4864
+             90  -0.4975  -0.5110  -0.5461  -0.6314  -0.7137  -0.7137  -0.7137  -0.6576
+      </tableData>
+     </table>
+  </function>
+  <function name="aero/wsp/Cm-plyty">
+   <description>Moment pochylajacy od plyt usterzenia, zalezny od Macha</description>
+   <table>
+      <independentVar lookup="row">velocities/mach</independentVar>
+      <tableData>
+              0    -1.189
+            0.8    -1.285
+              1     -1.38
+            1.3    -1.189
+            1.6   -0.9516
+      </tableData>
+     </table>
+  </function>
+  <function name="aero/wsp/Cn-beta">
+   <description>Statecznosc kierunkowa od Macha</description>
+   <table>
+      <independentVar lookup="row">velocities/mach</independentVar>
+      <tableData>
+              0   0.09706
+            0.8    0.1018
+              1    0.1161
+            1.3   0.09706
+            1.6   0.07327
+      </tableData>
+     </table>
+  </function>
+  <axis name="LIFT">
+   <function name="aero/sila/LIFT"><product><property>aero/qbar-psf</property><property>metrics/Sw-sqft</property><property>aero/wsp/CL</property></product></function>
+  </axis>
+  <axis name="DRAG">
+   <function name="aero/sila/DRAG"><product><property>aero/qbar-psf</property><property>metrics/Sw-sqft</property><property>aero/wsp/CD</property></product></function>
+  </axis>
+  <axis name="SIDE">
+   <function name="aero/sila/SIDE"><product><property>aero/qbar-psf</property><property>metrics/Sw-sqft</property><sum><product><property>aero/coef/CY-beta</property><property>aero/beta-rad</property></product><product><property>aero/coef/CY-ster</property><property>fcs/ster-rad</property></product><product><property>aero/coef/CY-p</property><property>velocities/p-aero-rad_sec</property><property>aero/bi2vel</property></product><product><property>aero/coef/CY-r</property><property>velocities/r-aero-rad_sec</property><property>aero/bi2vel</property></product></sum></product></function>
+  </axis>
+  <axis name="ROLL">
+   <function name="aero/sila/ROLL"><product><property>aero/qbar-psf</property><property>metrics/Sw-sqft</property><property>metrics/bw-ft</property><sum><product><property>aero/wsp/Cl-beta</property><property>aero/beta-rad</property></product><product><property>aero/coef/Cl-p</property><property>velocities/p-aero-rad_sec</property><property>aero/bi2vel</property></product><product><property>aero/coef/Cl-r</property><property>velocities/r-aero-rad_sec</property><property>aero/bi2vel</property></product><product><property>aero/coef/Cl-plyty</property><property>fcs/plyty-roznica-rad</property></product><product><property>aero/coef/Cl-lotki</property><property>fcs/lotki-rad</property></product><product><property>aero/coef/Cl-ster</property><property>fcs/ster-rad</property></product></sum></product></function>
+  </axis>
+  <axis name="PITCH">
+   <function name="aero/sila/PITCH"><product><property>aero/qbar-psf</property><property>metrics/Sw-sqft</property><property>metrics/cbarw-ft</property><sum><property>aero/coef/Cm-0</property><property>aero/wsp/Cm-alfa</property><product><property>aero/wsp/Cm-plyty</property><property>fcs/plyty-srednio-rad</property></product><product><property>aero/coef/Cm-q</property><property>velocities/q-aero-rad_sec</property><property>aero/ci2vel</property></product><product><property>aero/coef/Cm-alfadot</property><property>aero/alphadot-rad_sec</property><property>aero/ci2vel</property></product><product><property>aero/coef/Cm-klapy</property><property>fcs/klapy-norm</property></product><product><property>aero/coef/Cm-lotki-klapy</property><property>fcs/lotki-klapy-norm</property></product><product><property>aero/coef/Cm-podwozie</property><property>gear/gear-pos-norm</property></product><product><property>aero/coef/Cm-hamulce</property><property>fcs/hamulce-norm</property></product></sum></product></function>
+  </axis>
+  <axis name="YAW">
+   <function name="aero/sila/YAW"><product><property>aero/qbar-psf</property><property>metrics/Sw-sqft</property><property>metrics/bw-ft</property><sum><product><property>aero/wsp/Cn-beta</property><property>aero/beta-rad</property></product><product><property>aero/coef/Cn-r</property><property>velocities/r-aero-rad_sec</property><property>aero/bi2vel</property></product><product><property>aero/coef/Cn-p</property><property>velocities/p-aero-rad_sec</property><property>aero/bi2vel</property></product><product><property>aero/coef/Cn-ster</property><property>fcs/ster-rad</property></product><product><property>aero/coef/Cn-plyty</property><property>fcs/plyty-roznica-rad</property></product><product><property>aero/coef/Cn-lotki</property><property>fcs/lotki-rad</property></product></sum></product></function>
+  </axis>
+</aerodynamics>
+</fdm_config>
