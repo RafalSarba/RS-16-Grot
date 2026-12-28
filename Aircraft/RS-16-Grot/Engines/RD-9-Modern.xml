@@ -1,0 +1,86 @@
+<?xml version="1.0"?>
+<!-- Silnik RD-9. Ciag i zuzycie na postoju z danych silnika. Przebiegi z Machem i wysokoscia dobrane do osiagow projektowych, nie z charakterystyk producenta -->
+<turbine_engine name="RD-9">
+  <milthrust unit="N"> 25480 </milthrust>
+  <maxthrust unit="N"> 32400 </maxthrust>
+  <bypassratio> 0 </bypassratio>
+  <!-- Zuzycie paliwa ustala RS-16-Modern.xml, kanal Silnik. Trzy liczby nizej sa tylko wartoscia posrednia -->
+  <tsfc> 0.99 </tsfc>
+  <atsfc> 1.6 </atsfc>
+  <idlefuelflow> 500 </idlefuelflow>
+  <bleed> 0 </bleed>
+  <idlen1> 40 </idlen1>
+  <idlen2> 45 </idlen2>
+  <maxn1> 100 </maxn1>
+  <maxn2> 100 </maxn2>
+  <augmented> 1 </augmented>
+  <augmethod> 2 </augmethod>
+  <injected> 0 </injected>
+  <function name="N1SpoolUp"><value> 10 </value></function>
+  <function name="N2SpoolUp"><value> 10 </value></function>
+  <function name="N1SpoolDown"><value> 14 </value></function>
+  <function name="N2SpoolDown"><value> 14 </value></function>
+  <!-- Ciag na biegu jalowym, czesc ciagu bez dopalacza. Wiersze: Mach, kolumny: wysokosc gestosciowa w stopach (0, 5000, 9000, 12000, 14000, 16000 m) -->
+  <function name="IdleThrust">
+     <table>
+      <independentVar lookup="row">velocities/mach</independentVar>
+      <independentVar lookup="column">atmosphere/density-altitude</independentVar>
+      <tableData>
+                       0    16404    29528    39370    45932    52493
+              0    0.050    0.050    0.050    0.050    0.050    0.050
+            0.2    0.035    0.040    0.045    0.045    0.045    0.045
+            0.4    0.010    0.025    0.035    0.040    0.040    0.040
+            0.6   -0.020    0.010    0.025    0.030    0.030    0.030
+            0.8   -0.050   -0.010    0.010    0.020    0.020    0.020
+            0.9   -0.070   -0.020    0.005    0.015    0.020    0.020
+              1   -0.090   -0.030    0.000    0.010    0.015    0.020
+            1.1   -0.100   -0.040   -0.005    0.010    0.010    0.015
+            1.2   -0.110   -0.050   -0.010    0.005    0.010    0.010
+           1.35   -0.120   -0.060   -0.020    0.000    0.005    0.010
+            1.6   -0.130   -0.070   -0.030   -0.010    0.000    0.005
+      </tableData>
+     </table>
+  </function>
+  <!-- Ciag bez dopalacza, mnoznik ciagu na postoju. Wiersze: Mach, kolumny: wysokosc gestosciowa w stopach (0, 5000, 9000, 12000, 14000, 16000 m) -->
+  <function name="MilThrust">
+     <table>
+      <independentVar lookup="row">velocities/mach</independentVar>
+      <independentVar lookup="column">atmosphere/density-altitude</independentVar>
+      <tableData>
+                       0    16404    29528    39370    45932    52493
+              0    1.000    0.630    0.360    0.230    0.160    0.110
+            0.2    0.970    0.610    0.355    0.230    0.160    0.110
+            0.4    0.945    0.600    0.355    0.235    0.163    0.112
+            0.6    0.940    0.600    0.370    0.245    0.172    0.120
+            0.8    0.950    0.610    0.390    0.262    0.185    0.130
+            0.9    0.960    0.615    0.400    0.270    0.190    0.135
+              1    0.980    0.630    0.405    0.275    0.195    0.138
+            1.1    0.990    0.640    0.420    0.285    0.200    0.140
+            1.2    0.970    0.650    0.430    0.290    0.205    0.145
+           1.35    0.900    0.640    0.440    0.300    0.210    0.150
+            1.6    0.750    0.580    0.430    0.300    0.210    0.150
+      </tableData>
+     </table>
+  </function>
+  <!-- Ciag z dopalaczem, mnoznik ciagu na postoju. Wiersze: Mach, kolumny: wysokosc gestosciowa w stopach (0, 5000, 9000, 12000, 14000, 16000 m) -->
+  <function name="AugThrust">
+     <table>
+      <independentVar lookup="row">velocities/mach</independentVar>
+      <independentVar lookup="column">atmosphere/density-altitude</independentVar>
+      <tableData>
+                       0    16404    29528    39370    45932    52493
+              0    1.000    0.640    0.360    0.230    0.160    0.110
+            0.2    0.980    0.635    0.365    0.235    0.163    0.112
+            0.4    0.965    0.640    0.390    0.250    0.172    0.120
+            0.6    0.965    0.665    0.440    0.280    0.187    0.128
+            0.8    0.990    0.710    0.500    0.315    0.202    0.137
+            0.9    1.005    0.740    0.550    0.340    0.210    0.143
+              1    1.050    0.785    0.600    0.375    0.240    0.160
+            1.1    1.065    0.830    0.680    0.420    0.270    0.178
+            1.2    1.070    0.870    0.735    0.460    0.300    0.198
+           1.35    1.060    0.900    0.785    0.500    0.335    0.220
+            1.6    1.000    0.900    0.860    0.560    0.380    0.250
+      </tableData>
+     </table>
+  </function>
+</turbine_engine>
