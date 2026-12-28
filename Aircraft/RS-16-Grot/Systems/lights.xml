@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Swiatla TS-16RD. Przelaczniki: /controls/lighting, menu TS-16RD -->
+<PropertyList>
+  <logic><name>pozycyjne</name><input><and><property>/zasilanie/jest</property><property>/controls/lighting/nav-lights</property></and></input><output>/swiatla/pozycyjne</output></logic>
+  <filter><name>faza blysku</name><type>gain</type><gain>1</gain><input><expression><mod><property>/sim/time/elapsed-sec</property><value>1.2</value></mod></expression></input><output>/swiatla/faza-blysku</output></filter>
+  <logic><name>blysk</name><input><and><property>/zasilanie/jest</property><property>/controls/lighting/beacon</property><less-than><property>/swiatla/faza-blysku</property><value>0.15</value></less-than></and></input><output>/swiatla/blysk</output></logic>
+  <logic><name>reflektor</name><input><and><property>/zasilanie/jest</property><property>/controls/lighting/landing-lights</property><greater-than><property>/podwozie/faza</property><value>0.98</value></greater-than></and></input><output>/swiatla/reflektor</output></logic>
+  <filter><name>tablica</name><type>gain</type><gain>1</gain><input><expression><max><value>0.12</value><product><property>/zasilanie/norm</property><property>/controls/lighting/instruments-norm</property></product></max></expression></input><output>/swiatla/tablica-norm</output></filter>
+  <filter><name>kabina</name><type>gain</type><gain>1</gain><input><expression><product><property>/zasilanie/norm</property><property>/controls/lighting/dome-norm</property></product></expression></input><output>/swiatla/kabina-norm</output></filter>
+</PropertyList>

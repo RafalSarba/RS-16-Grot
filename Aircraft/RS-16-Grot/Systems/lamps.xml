@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Warunki zapalania lampek tablicy. Swieca tylko przy zasilaniu. Cisnienie oleju i paliwa jest przyblizone z obrotow silnika. -->
+<PropertyList>
+  <logic><name>lampka wypusc podwozie</name>
+    <input><and><property>/zasilanie/jest</property><and>
+      <less-than><property>/instrumentation/airspeed-indicator/indicated-speed-kt</property><value>162</value></less-than>
+      <or>
+        <less-than><property>/gear/gear[0]/position-norm</property><value>0.99</value></less-than>
+        <less-than><property>/gear/gear[1]/position-norm</property><value>0.99</value></less-than>
+        <less-than><property>/gear/gear[2]/position-norm</property><value>0.99</value></less-than>
+      </or>
+    </and></and></input>
+    <output>/instrumentation/tablica/lampka-podwozie</output></logic>
+  <logic><name>lampka marker</name>
+    <input><and><property>/zasilanie/jest</property><or>
+      <property>/instrumentation/marker-beacon/outer</property>
+      <property>/instrumentation/marker-beacon/middle</property>
+      <property>/instrumentation/marker-beacon/inner</property>
+    </or></and></input>
+    <output>/instrumentation/tablica/lampka-marker</output></logic>
+  <logic><name>lampka hamulce wysuniete</name>
+    <input><and><property>/zasilanie/jest</property><greater-than><property>/surface-positions/speedbrake-pos-norm</property><value>0.02</value></greater-than></and></input>
+    <output>/instrumentation/tablica/lampka-hamulce</output></logic>
+  <logic><name>lampka cisnienie oleju</name>
+    <input><and><property>/zasilanie/jest</property><less-than><property>/silnik/n1</property><value>20</value></less-than></and></input>
+    <output>/instrumentation/tablica/lampka-olej</output></logic>
+  <logic><name>lampka cisnienie paliwa</name>
+    <input><and><property>/zasilanie/jest</property><or>
+      <property>/controls/engines/engine[0]/cutoff</property>
+      <less-than><property>/consumables/fuel/total-fuel-lbs</property><value>1</value></less-than>
+      <less-than><property>/silnik/n1</property><value>10</value></less-than>
+    </or></and></input>
+    <output>/instrumentation/tablica/lampka-paliwo</output></logic>
+  <logic><name>lampka pradnica wylaczona</name>
+    <input><and><property>/zasilanie/jest</property><not><property>/zasilanie/pradnica</property></not></and></input>
+    <output>/instrumentation/tablica/lampka-pradnica</output></logic>
+  <logic><name>lampka dopalacz</name>
+    <input><and><property>/zasilanie/jest</property><and>
+      <greater-than><property>/controls/engines/engine[0]/reheat</property><value>0.02</value></greater-than>
+      <greater-than><property>/silnik/n1</property><value>50</value></greater-than>
+    </and></and></input>
+    <output>/instrumentation/tablica/lampka-dopalacz</output></logic>
+  <logic><name>lampka sygnal radiokompasu</name>
+    <input><and><property>/zasilanie/jest</property><property>/instrumentation/adf/in-range</property></and></input>
+    <output>/instrumentation/tablica/lampka-radio</output></logic>
+</PropertyList>

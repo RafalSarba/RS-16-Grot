@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Przyrzady zalezne od pradu (Nasal/electrical.nas). Bez zasilania kurs i klapy zostaja na ostatniej wartosci, paliwo spada do zera. -->
+<PropertyList>
+  <filter><name>kurs</name><type>gain</type><gain>1</gain><enable><condition><property>/zasilanie/jest</property></condition></enable><input><expression><sum><property>/orientation/heading-magnetic-deg</property><property>/busola/blad-deg</property></sum></expression></input><output>/instrumentation/tablica/kurs</output></filter>
+  <!-- Zolta wskazowka: namiar radiolatarni NDB z radiokompasu, odczytywany na tej samej skali co kurs. Bez sygnalu 90 st. w prawo od kursu -->
+  <filter><name>radiokompas</name><type>gain</type><gain>1</gain><enable><condition><property>/zasilanie/jest</property></condition></enable><input><expression><sum><property>/instrumentation/tablica/kurs</property><property>/instrumentation/adf/indicated-bearing-deg</property></sum></expression></input><output>/instrumentation/tablica/radio-namiar</output></filter>
+  <filter><name>klapy</name><type>gain</type><gain>1</gain><enable><condition><property>/zasilanie/jest</property></condition></enable><input>/surface-positions/flap-pos-norm</input><output>/instrumentation/tablica/klapy-norm</output></filter>
+  <filter><name>paliwo</name><type>exponential</type><filter-time>0.6</filter-time><input><expression><product><property>/zasilanie/jest</property><property>/consumables/fuel/total-fuel-lbs</property></product></expression></input><output>/instrumentation/tablica/paliwo-lb</output></filter>
+  <!-- turn-indicator z FlightGear kreci sie takze bez pradu, dlatego wskazowke odcinamy tutaj -->
+  <filter><name>zakret</name><type>exponential</type><filter-time>0.5</filter-time><input><expression><product><property>/zasilanie/jest</property><property>/instrumentation/turn-indicator/indicated-turn-rate</property></product></expression></input><output>/instrumentation/tablica/zakret</output></filter>
+  <filter><name>woltomierz</name><type>exponential</type><filter-time>0.25</filter-time><input>/zasilanie/napiecie-v</input><output>/instrumentation/tablica/napiecie-v</output></filter>
+</PropertyList>

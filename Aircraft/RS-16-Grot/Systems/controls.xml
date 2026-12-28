@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sterowanie i podwozie TS-16RD -->
+<PropertyList>
+  <!-- Gaz trafia do silnika dopiero po zakonczonym rozruchu (Nasal/engine.nas) -->
+  <filter><name>gaz</name><type>gain</type><gain>1</gain><input><expression><product><property>/controls/engines/engine[0]/throttle</property><property>/silnik/pelna-moc</property></product></expression></input><output>/silnik/gaz</output></filter>
+  <filter><name>dopalacz</name><type>gain</type><gain>1</gain>
+    <input><expression><clip><clipMin>0</clipMin><clipMax>1</clipMax><product><property>/silnik/pelna-moc</property><value>12.5</value><difference><property>/controls/engines/engine[0]/throttle</property><value>0.92</value></difference></product></clip></expression></input>
+    <output>/controls/engines/engine[0]/reheat</output></filter>
+  <!-- Podwozie: faza 0 schowane z zamknietymi klapami, 1 wypuszczone. Pelny ruch trwa 10 s. Na ziemi nie da sie go schowac -->
+  <logic><name>podwozie przelacznik</name>
+    <input><or><property>/controls/gear/gear-down</property><property>/gear/gear[0]/wow</property><property>/gear/gear[1]/wow</property><property>/gear/gear[2]/wow</property></or></input>
+    <output>/podwozie/przelacznik</output></logic>
+  <filter><name>podwozie faza</name><type>noise-spike</type><max-rate-of-change>0.1</max-rate-of-change><initialize-to>output</initialize-to>
+    <input>/podwozie/przelacznik</input><output>/podwozie/faza</output></filter>
+  <filter><name>golenie</name><type>gain</type><gain>1</gain>
+    <input><expression><table><property>/podwozie/faza</property><entry><ind>0.3</ind><dep>0</dep></entry><entry><ind>0.7</ind><dep>1</dep></entry></table></expression></input>
+    <output>/podwozie/golenie-norm</output></filter>
+  <filter><name>skret</name><type>gain</type><gain>34.4</gain>
+    <input><expression><product><property>/podwozie/skret-norm</property><property>/podwozie/golenie-norm</property><property>/gear/gear[0]/wow</property></product></expression></input>
+    <output>/podwozie/skret-deg</output></filter>
+  <filter><name>ugiecie 0</name><type>gain</type><gain>1</gain>
+    <input><expression><product><property>/podwozie/golenie-norm</property><difference><product><value>0.3048</value><property>/gear/gear[0]/compression-ft</property></product><value>0.038</value></difference></product></expression></input>
+    <output>/podwozie/ugiecie-m[0]</output></filter>
+  <filter><name>ugiecie 1</name><type>gain</type><gain>1</gain>
+    <input><expression><product><property>/podwozie/golenie-norm</property><difference><product><value>0.3048</value><property>/gear/gear[1]/compression-ft</property></product><value>0.068</value></difference></product></expression></input>
+    <output>/podwozie/ugiecie-m[1]</output></filter>
+  <filter><name>ugiecie 2</name><type>gain</type><gain>1</gain>
+    <input><expression><product><property>/podwozie/golenie-norm</property><difference><product><value>0.3048</value><property>/gear/gear[2]/compression-ft</property></product><value>0.068</value></difference></product></expression></input>
+    <output>/podwozie/ugiecie-m[2]</output></filter>
+  <!-- Do modelu lotu JSBSim (RS-16-*.xml). Wychylenia sterow, tlumiki i skret kolka liczy sam model lotu -->
+  <filter><name>jsb gaz</name><type>gain</type><gain>1</gain><input>/silnik/gaz</input><output>/fdm/jsbsim/wejscie/gaz-norm</output></filter>
+  <filter><name>jsb dopalacz</name><type>gain</type><gain>1</gain><input>/controls/engines/engine[0]/reheat</input><output>/fdm/jsbsim/wejscie/dopalacz-norm</output></filter>
+  <filter><name>jsb golenie</name><type>gain</type><gain>1</gain><input>/podwozie/golenie-norm</input><output>/fdm/jsbsim/wejscie/golenie-norm</output></filter>
+  <filter><name>jsb lotki</name><type>gain</type><gain>1</gain><input>/sterowanie/lotki-wlaczone</input><output>/fdm/jsbsim/wejscie/lotki-wspomaganie</output></filter>
+  <!-- Z modelu lotu do modelu 3D -->
+  <filter><name>plyta lewa</name><type>gain</type><gain>1</gain><input>/fdm/jsbsim/fcs/plyta-lewa-norm</input><output>/surface-positions/plyta-lewa-norm</output></filter>
+  <filter><name>plyta prawa</name><type>gain</type><gain>1</gain><input>/fdm/jsbsim/fcs/plyta-prawa-norm</input><output>/surface-positions/plyta-prawa-norm</output></filter>
+  <filter><name>skret norm</name><type>gain</type><gain>0.0290698</gain><input>/fdm/jsbsim/fcs/skret-kolka-deg</input><output>/podwozie/skret-norm</output></filter>
+</PropertyList>

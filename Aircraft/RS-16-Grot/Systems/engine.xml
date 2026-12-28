@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ciag i zuzycie liczy JSBSim (Engines/RD-9.xml i kanal Silnik w RS-16-*.xml) -->
+<PropertyList>
+  <filter><name>zuzycie</name><type>gain</type><gain>1</gain><input>/fdm/jsbsim/silnik/zuzycie-pps</input><output>/silnik/paliwo-lb-s</output></filter>
+  <filter><name>paliwo-zamrozone</name><type>gain</type><gain>1</gain><input>/sim/freeze/fuel</input><output>/fdm/jsbsim/wejscie/paliwo-zamrozone</output></filter>
+</PropertyList>
