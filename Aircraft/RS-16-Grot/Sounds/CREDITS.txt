@@ -1,0 +1,8 @@
+EN: Samples modified (looped, filtered, levelled) from FlightGear aircraft under the GNU GPL. The licence texts are in this folder.
+Anyone who distributes this aircraft with these sounds must keep to the GPL.
+PL: Probki przerobione (petle, filtry, glosnosc) z samolotow FlightGear na licencji GNU GPL. Teksty licencji leza obok.
+Kto publikuje ten samolot z tymi dzwiekami, musi zachowac warunki GPL.
+
+Avro Arrow: engine_exhaust, engine_rumble, afterburner_ignition, gear, gear_lock, flaps, wind, airbrakes, canopy
+MiG-21bis:  engine_whine, afterburner, starter
+From FlightGear itself, not copied / z zasobow FlightGear, nieskopiowane: Sounds/rumble.wav, Sounds/squeal.wav, Sounds/click.wav
