@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Plik generowany przez skrypty/wspolczesny/generuj_celownik.py. Okrag 100 mil, podzialka 20 i 30 mil ponizej osi -->
+<PropertyList>
+ <path>sight.ac</path>
+ <animation><type>translate</type><object-name>cel_znak</object-name><property>/sim/current-view/x-offset-m</property><factor>1</factor><axis><x>0</x><y>1</y><z>0</z></axis></animation>
+ <animation><type>translate</type><object-name>cel_znak</object-name><property>/sim/current-view/y-offset-m</property><factor>1</factor><offset-m>-0.79</offset-m><axis><x>0</x><y>0</y><z>1</z></axis></animation>
+ <animation><type>select</type><object-name>cel_znak</object-name><condition><and><property>/celownik/wlaczony</property><property>/zasilanie/jest</property><equals><property>/sim/current-view/view-number</property><value>0</value></equals><greater-than><property>/sim/current-view/x-offset-m</property><value>-0.024</value></greater-than><less-than><property>/sim/current-view/x-offset-m</property><value>0.024</value></less-than><greater-than><property>/sim/current-view/y-offset-m</property><value>0.768</value></greater-than><less-than><property>/sim/current-view/y-offset-m</property><value>0.816</value></less-than></and></condition></animation>
+ <animation><type>pick</type><object-name>cel_korpus</object-name><action><button>0</button><repeatable>false</repeatable><binding><command>property-toggle</command><property>/celownik/wlaczony</property></binding><binding><command>property-assign</command><property>/kabina/klik</property><value>true</value></binding><mod-up><binding><command>property-assign</command><property>/kabina/klik</property><value>false</value></binding></mod-up></action><hovered><binding><command>rs16-tooltip</command><tooltip-id>cel</tooltip-id><label>Celownik: włącz lub wyłącz</label></binding></hovered></animation>
+ <animation><type>noshadow</type><object-name>cel_znak</object-name><object-name>cel_szyba</object-name></animation>
+</PropertyList>
