@@ -43,6 +43,8 @@ Wszystkie przełączniki, dźwignie i klawisze: [opis kabin (PDF)](docs/RS-16_Gr
 
 To wartości obliczone z tabel modelu. Opisują symulację, a nie prawdziwy samolot: TS-16 nigdy nie powstał, a wiele współczynników to szacunki.
 
+Jak wyznaczono, sprawdzono i dopasowano te liczby: [charakterystyki modelu lotu (PDF, 36 slajdów)](docs/RS-16_Grot_characteristics_PL.pdf). Wersja Współczesna nazywa się tam RS-16B.
+
 ## Edytor modelu lotu
 
 Otwórz `Aircraft/RS-16-Grot/flight_model_editor.html` w Chrome lub Edge, w tej kopii samolotu, którą latasz. U góry wybierz wersję i język, a potem otwórz folder `RS-16-Grot`. Możesz zmieniać geometrię, masy, tabele aerodynamiczne, stery, silnik i podwozie. Każdy zapis zostawia poprzednie pliki w folderze `Backups`. Strona działa bez internetu i niczego nie wysyła.

@@ -43,6 +43,8 @@ All switches, levers and keys: [cockpit guide (PDF)](docs/RS-16_Grot_cockpits_EN
 
 These are calculated from the model tables. They describe this simulation, not a real aircraft: the TS-16 was never built, and many coefficients are estimates.
 
+How the numbers were derived, checked and tuned: [flight model characteristics (PDF, 36 slides)](docs/RS-16_Grot_characteristics_EN.pdf). It calls the Modern version RS-16B.
+
 ## Flight model editor
 
 Open `Aircraft/RS-16-Grot/flight_model_editor.html` in Chrome or Edge, in the copy of the aircraft that you fly. Choose the version and the language at the top, then open the `RS-16-Grot` folder. You can change geometry, masses, aerodynamic tables, controls, engine and landing gear. Every save keeps the previous files in the `Backups` folder. The page works offline and sends nothing.
