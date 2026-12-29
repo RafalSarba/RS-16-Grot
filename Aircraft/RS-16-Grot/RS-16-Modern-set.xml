@@ -6,7 +6,7 @@
     <long-description>PL: Hipotetyczna wspolczesna wersja projektu TS-16: szklany kokpit z trzema ekranami i mapa, celownik przezierny, prowadnice na skrzydlach. EN: Hypothetical modern version of the TS-16 project: glass cockpit with three screens and a moving map, head-up sight, wing rails. Roll control by differential tailplane.</long-description>
     <variant-of>RS-16-Prototype</variant-of>
     <author>Rafał Sarba</author>
-    <status>alpha</status><aircraft-version>1.0.1</aircraft-version><minimum-fg-version>2024.1.0</minimum-fg-version>
+    <status>alpha</status><aircraft-version>1.0.2</aircraft-version><minimum-fg-version>2024.1.0</minimum-fg-version>
     <flight-model>jsb</flight-model><aero>RS-16-Modern</aero>
     <startup><splash-texture/></startup>
     <model><path>Aircraft/RS-16-Grot/Modern/Models/TS-16RD.xml</path>
